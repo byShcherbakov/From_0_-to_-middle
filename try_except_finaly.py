@@ -1,5 +1,3 @@
-from Dict import user
-
 try:
     number = int(input("Введите число: "))
     print(10 / number)
@@ -35,15 +33,15 @@ except ValueError:
 # 1) ZeroDivisionError - ввод нуля если
 # 2)ValueError - ввод текста когда требуется число
 
-print("_____HomeWork______")
 
 try:
     user = {
-    'name':'Boss',
-    'age':21,
-        }
-    print(user.email)
-except Exception:
-    print("Ошибка => нету email в словаре")
+        'name': 'Boss',
+        'age': 21
+    }
+    print(user['email'])
+except KeyError:
+    raise ValueError('Ключа email нет')
 finally:
-    print("TheEnd")
+    print("Конец программы")
+
